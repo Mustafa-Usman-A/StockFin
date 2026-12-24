@@ -342,3 +342,4 @@ C:\Users\USER\Documents\StockFin\backendapi\obj\Debug\net10.0\refint\backendapi.
 C:\Users\USER\Documents\StockFin\backendapi\obj\Debug\net10.0\backendapi.pdb
 C:\Users\USER\Documents\StockFin\backendapi\obj\Debug\net10.0\backendapi.genruntimeconfig.cache
 C:\Users\USER\Documents\StockFin\backendapi\obj\Debug\net10.0\ref\backendapi.dll
+C:\Users\USER\Documents\StockFin\backendapi\obj\Debug\net10.0\backendapi.sourcelink.json

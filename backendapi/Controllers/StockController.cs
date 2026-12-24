@@ -1,7 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using backendapi.Data;
-using api.Mappers;
+using backendapi.Mappers;
 using backendapi.Dtos.Comment.Stock;
 using backendapi.Dtos.Stock;
 using backendapi.Repository.Interface;
@@ -26,7 +26,7 @@ namespace backendapi.Controllers
         {
             var stocks = await _stockRepo.GetAllAsync();
             var stockDto = stocks.Select(s => s.ToStockDto());
-            return Ok(stocks);
+            return Ok(stockDto);
         }
 
         [HttpGet("GetStockbyId/{id}")]        

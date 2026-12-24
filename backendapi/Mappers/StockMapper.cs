@@ -1,7 +1,7 @@
 using backendapi.Dtos.Comment.Stock;
 using Dtos.Stock;
 using backendapi.Models;
-namespace api.Mappers
+namespace backendapi.Mappers
 {
     public static class StockMapper
     {

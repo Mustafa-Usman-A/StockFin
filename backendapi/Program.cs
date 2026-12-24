@@ -2,6 +2,7 @@ using Microsoft.EntityFrameworkCore;
 using backendapi.Data;
 using backendapi.Repository.Interface;
 using backendapi.Repository.Implementation;
+using backend.Repository.Interface;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -15,6 +16,7 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"))
 );
 builder.Services.AddScoped<IStockRepository,StockRepository>();
+builder.Services.AddScoped<ICommentRepository, CommentRepository>();
 
 var app = builder.Build();
 

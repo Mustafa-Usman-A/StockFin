@@ -46,7 +46,7 @@ namespace backendapi.Migrations
 
                     b.HasIndex("StockId");
 
-                    b.ToTable("Comment");
+                    b.ToTable("Comments");
                 });
 
             modelBuilder.Entity("backendapi.Models.Stock", b =>
