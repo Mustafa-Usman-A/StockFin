@@ -39,7 +39,7 @@ public class CommentRepository : ICommentRepository
         throw new NotImplementedException();
     }
 
-    public Task<Comment> DeleteComment(int id)
+    public Task<Comment?> DeleteComment(int id)
     {
         throw new NotImplementedException();
     }

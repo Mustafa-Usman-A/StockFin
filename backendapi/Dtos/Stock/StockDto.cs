@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations.Schema;
+using backendapi.Dtos.Comment;
 namespace Dtos.Stock
 {
     public class StockDto
@@ -12,5 +13,6 @@ namespace Dtos.Stock
         public decimal LastDiv {get; set;}
         public string? Industry {get; set;} = "";
         public long MarketCap {get; set;}
+        public List<CommentDto> Comments {get; set;}
     }
 }

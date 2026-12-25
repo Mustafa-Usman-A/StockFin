@@ -8,5 +8,5 @@ public interface ICommentRepository
     Task<Comment?> GetCommentByIdAsync(int id);
     Task<Comment> CreateCommentAsync(Comment comment);
     Task<Comment> UpdateCommentAsync();
-    Task<Comment> DeleteComment(int id);
+    Task<Comment?> DeleteComment(int id);
 }

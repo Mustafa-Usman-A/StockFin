@@ -36,14 +36,19 @@ public class StockRepository : IStockRepository
         return stockModel;
     }
 
+    public async Task<bool> ExistingStock(int id)
+    {
+        return await _context.Stocks.AnyAsync(s=>s.Id == id);
+    }
+
     public async Task<Stock?> FindByIdAsync(int id)
     {
-        return await _context.Stocks.FindAsync(id);
+        return await _context.Stocks.Include(c => c.Comments).FirstOrDefaultAsync(i => i.Id == id);
     }
 
     public async Task<List<backendapi.Models.Stock>> GetAllAsync()
     {
-        return await _context.Stocks.ToListAsync();
+        return await _context.Stocks.Include(c=> c.Comments).ToListAsync();
     }
 
     public async Task<Stock?> UpdateAsync(int id, UpdateStockRequestDto updateDto)
