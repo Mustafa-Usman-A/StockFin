@@ -6,7 +6,7 @@ public interface ICommentRepository
 {
     Task<List<Comment>> GetCommentsAsync();
     Task<Comment?> GetCommentByIdAsync(int id);
-    Task<Comment> CreateCommentAsync(Comment comment);
-    Task<Comment> UpdateCommentAsync();
-    Task<Comment?> DeleteComment(int id);
+    Task<Comment> CreateCommentAsync(Comment commentModel);
+    Task<Comment?> UpdateCommentAsync(int id, Comment commentModel);
+    Task<Comment?> DeleteCommentAsync(int id);
 }
