@@ -3,6 +3,7 @@ using backendapi.Data;
 using backendapi.Repository.Interface;
 using Microsoft.EntityFrameworkCore;
 using backendapi.Dtos.Stock;
+using backendapi.Helpers;
 
 namespace backendapi.Repository.Implementation;
 
@@ -46,9 +47,26 @@ public class StockRepository : IStockRepository
         return await _context.Stocks.Include(c => c.Comments).FirstOrDefaultAsync(i => i.Id == id);
     }
 
-    public async Task<List<backendapi.Models.Stock>> GetAllAsync()
+    public async Task<List<backendapi.Models.Stock>> GetAllAsync(QueryObject query)
     {
-        return await _context.Stocks.Include(c=> c.Comments).ToListAsync();
+        var stocks = _context.Stocks.Include(c=> c.Comments).AsQueryable();
+
+        if (!string.IsNullOrWhiteSpace(query.Symbol))
+        {
+            stocks = stocks.Where(s => s.Symbol.Contains(query.Symbol));
+        }
+        if (!string.IsNullOrWhiteSpace(query.Symbol))
+        {
+            stocks = stocks.Where(s => s.CompanyName.Contains(query.CompanyName));
+        }
+        if(!string.IsNullOrWhiteSpace(query.SortBy))
+        {
+            if(query.SortBy.Equals("Symbol", StringComparison.OrdinalIgnoreCase))
+            {
+                stocks = query.IsDescending ? stocks.OrderByDescending(s => s.Symbol) : stocks.OrderBy(s => s.Symbol);
+            }
+        }
+        return await stocks.ToListAsync();
     }
 
     public async Task<Stock?> UpdateAsync(int id, UpdateStockRequestDto updateDto)

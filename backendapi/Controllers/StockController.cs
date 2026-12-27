@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using backendapi.Data;
 using backendapi.Mappers;
+using backendapi.Helpers;
 using backendapi.Dtos.Comment.Stock;
 using backendapi.Dtos.Stock;
 using backendapi.Repository.Interface;
@@ -22,12 +23,12 @@ namespace backendapi.Controllers
         }
 
         [HttpGet("GetAllStocks")]
-        public async Task<IActionResult> GetAll()
+        public async Task<IActionResult> GetAll([FromQuery]QueryObject query)
         {
             if(!ModelState.IsValid)
             return BadRequest(ModelState);
 
-            var stocks = await _stockRepo.GetAllAsync();
+            var stocks = await _stockRepo.GetAllAsync(query);
             var stockDto = stocks.Select(s => s.ToStockDto());
             return Ok(stockDto);
         }
