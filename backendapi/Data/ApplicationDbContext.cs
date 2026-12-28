@@ -1,9 +1,10 @@
 using Microsoft.EntityFrameworkCore;
 using backendapi.Models;
+using backendapi.models;
 
 namespace backendapi.Data
 {
-    public class ApplicationDbContext : DbContext
+    public class ApplicationDbContext : IdentityDbContext<AppUser>
     {
         public ApplicationDbContext(DbContextOptions dbContextOptions)
         : base(dbContextOptions)

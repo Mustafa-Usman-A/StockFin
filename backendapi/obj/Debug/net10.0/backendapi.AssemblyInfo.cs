@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("backendapi")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+0acb528942596bd79eccb8c42c4b9bc7ef2c4b05")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+375820f05fc34d2c759ec5b1f4eb65004afdbf0a")]
 [assembly: System.Reflection.AssemblyProductAttribute("backendapi")]
 [assembly: System.Reflection.AssemblyTitleAttribute("backendapi")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
