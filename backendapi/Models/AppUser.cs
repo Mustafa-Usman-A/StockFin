@@ -4,6 +4,6 @@ namespace backendapi.models
 {
     public class AppUser : IdentityUser
     {
-        public 
+        public string Identity{get; set;}
     }
 }
